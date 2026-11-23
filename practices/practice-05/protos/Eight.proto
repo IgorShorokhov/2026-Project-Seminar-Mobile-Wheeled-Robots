@@ -11,9 +11,9 @@ PROTO Eight [
     name IS name
 
     children [
-
+   
       Transform {
-        translation -1 -1 0.5
+        translation 0 1.95 0.5
         children [
           Shape {
             appearance PBRAppearance {
@@ -22,59 +22,15 @@ PROTO Eight [
               metalness 0
             }
             geometry Box {
-              size 0.1 1.8 1
-            }
-          }
-        ]
-      }
-      Transform {
-        translation -1 1 0.5
-        children [
-          Shape {
-            appearance PBRAppearance {
-              baseColor IS color
-              roughness 1
-              metalness 0
-            }
-            geometry Box {
-              size 0.1 1.8 1
-            }
-          }
-        ]
-      }
-      Transform {
-        translation 1 -1 0.5
-        children [
-          Shape {
-            appearance PBRAppearance {
-              baseColor IS color
-              roughness 1
-              metalness 0
-            }
-            geometry Box {
-              size 0.1 1.8 1
-            }
-          }
-        ]
-      }
-      Transform {
-        translation 1 1 0.5
-        children [
-          Shape {
-            appearance PBRAppearance {
-              baseColor IS color
-              roughness 1
-              metalness 0
-            }
-            geometry Box {
-              size 0.1 1.8 1
+              size 2 0.1 1
             }
           }
         ]
       }
 
+      
       Transform {
-        translation 0 2 0.5
+        translation 0 -1.95 0.5
         children [
           Shape {
             appearance PBRAppearance {
@@ -83,26 +39,13 @@ PROTO Eight [
               metalness 0
             }
             geometry Box {
-              size  2  0.1  1
+              size 2 0.1 1
             }
           }
         ]
       }
-      Transform {
-        translation 0 -2 0.5
-        children [
-          Shape {
-            appearance PBRAppearance {
-              baseColor IS color
-              roughness 1
-              metalness 0
-            }
-            geometry Box {
-              size  2  0.1  1
-            }
-          }
-        ]
-      }
+
+   
       Transform {
         translation 0 0 0.5
         children [
@@ -113,7 +56,165 @@ PROTO Eight [
               metalness 0
             }
             geometry Box {
-              size  2  0.1  1
+              size 1.4 0.1 1
+            }
+          }
+        ]
+      }
+
+      
+      Transform {
+        translation -0.95 1.125 0.5
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor IS color
+              roughness 1
+              metalness 0
+            }
+            geometry Box {
+              size 0.1 1.55 1
+            }
+          }
+        ]
+      }
+      Transform {
+        translation 0.95 1.125 0.5
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor IS color
+              roughness 1
+              metalness 0
+            }
+            geometry Box {
+              size 0.1 1.55 1
+            }
+          }
+        ]
+      }
+
+      Transform {
+        translation -0.95 -1.125 0.5
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor IS color
+              roughness 1
+              metalness 0
+            }
+            geometry Box {
+              size 0.1 1.55 1
+            }
+          }
+        ]
+      }
+      Transform {
+        translation 0.95 -1.125 0.5
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor IS color
+              roughness 1
+              metalness 0
+            }
+            geometry Box {
+              size 0.1 1.55 1
+            }
+          }
+        ]
+      }
+
+  
+      Transform {
+        translation -0.8 0.35 0.5
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor IS color
+              roughness 1
+              metalness 0
+            }
+            geometry Box {
+              size 0.4 0.1 1
+            }
+          }
+        ]
+      }
+      Transform {
+        translation 0.8 0.35 0.5
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor IS color
+              roughness 1
+              metalness 0
+            }
+            geometry Box {
+              size 0.4 0.1 1
+            }
+          }
+        ]
+      }
+
+      Transform {
+        translation -0.8 -0.35 0.5
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor IS color
+              roughness 1
+              metalness 0
+            }
+            geometry Box {
+              size 0.4 0.1 1
+            }
+          }
+        ]
+      }
+      Transform {
+        translation 0.8 -0.35 0.5
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor IS color
+              roughness 1
+              metalness 0
+            }
+            geometry Box {
+              size 0.4 0.1 1
+            }
+          }
+        ]
+      }
+
+    
+      Transform {
+        translation -0.65 0 0.5
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor IS color
+              roughness 1
+              metalness 0
+            }
+            geometry Box {
+              size 0.1 0.6 1
+            }
+          }
+        ]
+      }
+      Transform {
+        translation 0.65 0 0.5
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor IS color
+              roughness 1
+              metalness 0
+            }
+            geometry Box {
+              size 0.1 0.6 1
             }
           }
         ]
@@ -122,112 +223,66 @@ PROTO Eight [
 
     boundingObject Group {
       children [
+        
         Transform {
-        translation -1 -1 0.5
-        children [
-          Shape {
-            appearance PBRAppearance {
-              baseColor IS color
-              roughness 1
-              metalness 0
-            }
-            geometry Box {
-              size 0.1 1.8 1
-            }
-          }
-        ]
-      }
-      Transform {
-        translation -1 +1 0.5
-        children [
-          Shape {
-            appearance PBRAppearance {
-              baseColor IS color
-              roughness 1
-              metalness 0
-            }
-            geometry Box {
-              size 0.1 1.8 1
-            }
-          }
-        ]
-      }
-      Transform {
-        translation 1 -1 0.5
-        children [
-          Shape {
-            appearance PBRAppearance {
-              baseColor IS color
-              roughness 1
-              metalness 0
-            }
-            geometry Box {
-              size 0.1 1.8 1
-            }
-          }
-        ]
-      }
-      Transform {
-        translation 1 1 0.5
-        children [
-          Shape {
-            appearance PBRAppearance {
-              baseColor IS color
-              roughness 1
-              metalness 0
-            }
-            geometry Box {
-              size 0.1 1.8 1
-            }
-          }
-        ]
-      }
-
-      Transform {
-        translation 0 2 0.5
-        children [
-          Shape {
-            appearance PBRAppearance {
-              baseColor IS color
-              roughness 1
-              metalness 0
-            }
-            geometry Box {
-              size  2  0.1  1
-            }
-          }
-        ]
-      }
-      Transform {
-        translation 0 -2 0.5
-        children [
-          Shape {
-            appearance PBRAppearance {
-              baseColor IS color
-              roughness 1
-              metalness 0
-            }
-            geometry Box {
-              size  2 0.1  1
-            }
-          }
-        ]
-      }
-      Transform {
-        translation 0 0 0.5
-        children [
-          Shape {
-            appearance PBRAppearance {
-              baseColor IS color
-              roughness 1
-              metalness 0
-            }
-            geometry Box {
-              size  2  0.1  1
-            }
-          }
-        ]
-      }
+          translation 0 1.95 0.5
+          children [ Box { size 2 0.1 1 } ]
+        }
+        
+        Transform {
+          translation 0 -1.95 0.5
+          children [ Box { size 2 0.1 1 } ]
+        }
+        
+        Transform {
+          translation 0 0 0.5
+          children [ Box { size 1.4 0.1 1 } ]
+        }
+        
+        Transform {
+          translation -0.95 1.125 0.5
+          children [ Box { size 0.1 1.55 1 } ]
+        }
+        Transform {
+          translation 0.95 1.125 0.5
+          children [ Box { size 0.1 1.55 1 } ]
+        }
+        
+        Transform {
+          translation -0.95 -1.125 0.5
+          children [ Box { size 0.1 1.55 1 } ]
+        }
+        Transform {
+          translation 0.95 -1.125 0.5
+          children [ Box { size 0.1 1.55 1 } ]
+        }
+        
+        Transform {
+          translation -0.8 0.35 0.5
+          children [ Box { size 0.4 0.1 1 } ]
+        }
+        Transform {
+          translation 0.8 0.35 0.5
+          children [ Box { size 0.4 0.1 1 } ]
+        }
+        
+        Transform {
+          translation -0.8 -0.35 0.5
+          children [ Box { size 0.4 0.1 1 } ]
+        }
+        Transform {
+          translation 0.8 -0.35 0.5
+          children [ Box { size 0.4 0.1 1 } ]
+        }
+        
+        Transform {
+          translation -0.65 0 0.5
+          children [ Box { size 0.1 0.6 1 } ]
+        }
+        Transform {
+          translation 0.65 0 0.5
+          children [ Box { size 0.1 0.6 1 } ]
+        }
       ]
     }
   }
