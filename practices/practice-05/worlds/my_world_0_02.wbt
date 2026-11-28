@@ -30,6 +30,7 @@ RectangleArena {
 DEF TURTLEBOT TurtleBot3Burger {
   translation 5 0 0
   rotation 0 0 1 1.5708
+  encoderNoise 0.02
   controller "<extern>"
   controllerArgs [
     ""

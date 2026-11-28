@@ -5,14 +5,11 @@ from launch.actions import (
     DeclareLaunchArgument,
     ExecuteProcess,
     RegisterEventHandler,
-    TimerAction,
 )
-from launch_ros.event_handlers import OnStateTransition
 from launch.conditions import IfCondition
-from launch_ros.parameter_descriptions import ParameterValue
 from launch.substitutions.path_join_substitution import PathJoinSubstitution
 from launch import LaunchDescription
-from launch_ros.actions import LifecycleNode, Node
+from launch_ros.actions import Node
 import launch
 from ament_index_python.packages import get_package_share_directory
 from webots_ros2_driver.webots_launcher import WebotsLauncher
@@ -25,23 +22,21 @@ from launch.launch_description_sources import PythonLaunchDescriptionSource
 
 
 def generate_launch_description():
-    webots_turtlebot_package_dir = get_package_share_directory(
-        "webots_ros2_turtlebot"
-    )
-    package_dir = get_package_share_directory("example_webots_slam")
+    webots_turtlebot_package_dir = get_package_share_directory("webots_ros2_turtlebot")
+    package_dir = get_package_share_directory("practice_webots_slam")
 
-    scene = "three_boxes"
     slam_toolbox_dir = get_package_share_directory("slam_toolbox")
-
+    scene = LaunchConfiguration("world_name", default="my_world_0")
     world = PythonExpression(["'", scene, ".wbt'"])
     mode = LaunchConfiguration("mode")
+    slam_config = LaunchConfiguration("slam_config")
     use_rviz = LaunchConfiguration("use_rviz")
     use_sim_time = LaunchConfiguration("use_sim_time", default=True)
-
-    slam_params_file = os.path.join(
-        package_dir, "config", "slam_toolbox_params.yaml"
+    run_name = LaunchConfiguration("run_name")
+    bags_dir = LaunchConfiguration("bags_dir")
+    slam_params_file = PathJoinSubstitution(
+        [package_dir, "config", slam_config]
     )
-
 
     webots = WebotsLauncher(
         world=PathJoinSubstitution([package_dir, "worlds", world]),
@@ -64,9 +59,7 @@ def generate_launch_description():
         executable="robot_state_publisher",
         output="screen",
         parameters=[
-            {
-                "robot_description": '<robot name=""><link name="base_link"/></robot>'
-            }
+            {"robot_description": '<robot name=""><link name="base_link"/></robot>'}
         ],
     )
 
@@ -82,7 +75,7 @@ def generate_launch_description():
         executable="static_transform_publisher",
         output="screen",
         arguments=[
-            "1",
+            "5",
             "0",
             "0",
             "1.5707963267948966",
@@ -105,7 +98,7 @@ def generate_launch_description():
                     [
                         package_dir,
                         "maps",
-                        PythonExpression(["'", scene, ".yaml'"]),
+                        "my_world.yaml",
                     ]
                 ),
                 "topic_name": "reference_map",
@@ -113,7 +106,18 @@ def generate_launch_description():
             }
         ],
     )
-
+    bag_record = ExecuteProcess(
+        cmd=[
+            "ros2", "bag", "record",
+            "-o", PathJoinSubstitution([bags_dir, run_name]),
+            "/tf",
+            "/tf_static",
+            "/odom",
+            "/map",
+            "/clock",
+        ],
+        output="screen",
+    )
     slam = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             os.path.join(slam_toolbox_dir, "launch", "online_async_launch.py")
@@ -159,11 +163,7 @@ def generate_launch_description():
         package="controller_manager",
         executable="spawner",
         output="screen",
-        arguments=[
-            "diffdrive_controller",
-            "--controller-ros-args=-p diffdrive_controller:wheel_separation_multiplier:=1.1",
-        ]
-        + controller_manager_timeout,
+        arguments=["diffdrive_controller"] + controller_manager_timeout,
     )
     joint_state_broadcaster_spawner = Node(
         package="controller_manager",
@@ -210,7 +210,7 @@ def generate_launch_description():
             "/cmd_vel",
             "geometry_msgs/msg/TwistStamped",
             "{header: {stamp: now, frame_id: base_link}, "
-            "twist: {linear: {x: 0.2}, angular: {z: 0.2}}}",
+            "twist: {linear: {x: 0.2}, angular: {z: 0.05}}}",
         ],
         output="screen",
     )
@@ -232,6 +232,26 @@ def generate_launch_description():
                 default_value="true",
                 description="Start RViz with the localization configuration",
             ),
+            DeclareLaunchArgument(
+                "world_name",
+                default_value="my_world_0",
+                description="Name of the Webots world to load",
+            ),
+            DeclareLaunchArgument(
+                "slam_config",
+                default_value="slam_toolbox_params.yaml",
+                description="Configuration file for slam_toolbox inside config/ directory",
+            ),
+            DeclareLaunchArgument(
+                "run_name",
+                default_value="test_run",
+                description="Folder name inside bags/ for ros2 bag recording",
+            ),
+            DeclareLaunchArgument(
+                "bags_dir",
+                default_value="/home/rogistr/practices_ws/src/practice-05/bags",
+                description="Directory for ros2 bag recordings",
+            ),
             webots,
             robot_state_publisher,
             world_publisher,
@@ -244,40 +264,13 @@ def generate_launch_description():
             velocity_publisher,
             waiting_nodes,
             rviz,
+            bag_record,
             # This action will kill all nodes once the Webots simulation has exited
             launch.actions.RegisterEventHandler(
                 event_handler=launch.event_handlers.OnProcessExit(
                     target_action=webots,
-                    on_exit=[
-                        launch.actions.EmitEvent(event=launch.events.Shutdown())
-                    ],
+                    on_exit=[launch.actions.EmitEvent(event=launch.events.Shutdown())],
                 )
             ),
         ]
     )
-
-    # return LaunchDescription(
-    #     [
-    #         DeclareLaunchArgument("mode", default_value="realtime"),
-    #         DeclareLaunchArgument("use_sim_time", default_value="true"),
-    #         DeclareLaunchArgument("use_rviz", default_value="true"),
-    #         webots,
-    #         world_to_map,
-    #         footprint_publisher,
-    #         robot_state_publisher,
-    #         reference_map,
-    #         reference_map_lifecycle,
-    #         supervisor,
-    #         turtlebot,
-    #         wait_for_robot,
-    #         slam,
-    #         velocity,
-    #         rviz,
-    #         RegisterEventHandler(
-    #             OnProcessExit(
-    #                 target_action=webots,
-    #                 on_exit=[EmitEvent(event=Shutdown())],
-    #             )
-    #         ),
-    #     ]
-    # )
