@@ -1,0 +1,13 @@
+services:
+  ros2-base:
+    network_mode: !reset null
+    ipc: !reset null
+    ports:
+      - "8765:8765"
+    environment:
+      WEBOTS_SHARED_FOLDER: ${HOME}/webots-shared:/tmp/webots-shared
+    volumes: !override
+      - ./examples:/home/${USERNAME}/examples_ws/src/:rw
+      - ./practices:/home/${USERNAME}/practices_ws/src/:rw
+      - ${HOME}/webots-shared:/tmp/webots-shared:rw
+    command: sleep infinity
