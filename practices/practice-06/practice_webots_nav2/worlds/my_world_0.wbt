@@ -4,14 +4,15 @@ EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/project
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
 EXTERNPROTO "../protos/TurtleBot3Burger.proto"
-EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/devices/robotis/protos/RobotisLds01.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/develop/projects/devices/robotis/protos/RobotisLds01.proto"
+EXTERNPROTO "../protos/One.proto"
+EXTERNPROTO "../protos/Eight.proto"
 
 WorldInfo {
-  coordinateSystem "ENU"
 }
 Viewpoint {
   orientation 0 1 0 1.5707963267948966
-  position 0 0 9
+  position 0.0 0.0 20.0
 }
 TexturedBackground {
 }
@@ -20,17 +21,17 @@ TexturedBackgroundLight {
 
 RectangleArena {
   translation 0.0 0.0 0.0
-  floorSize 6 6
+  floorSize 12 12
   wallThickness 0.03
   wallHeight 0.5
   floorTileSize 0.7 0.7
 }
 
 DEF TURTLEBOT TurtleBot3Burger {
-  translation 1 0 0
-  rotation 0 0 1 1.5707963267948966
-  encoderNoise 0
+  translation 4 0 0
+  rotation 0 0 1 1.5708
   controller "<extern>"
+  encoderNoise 0
   controllerArgs [
     ""
   ]
@@ -54,38 +55,11 @@ Robot {
   supervisor TRUE
 }
 
-Solid {
-  translation 0.0 0.0 0.125
-  name "obstacle_1"
-  children [
-    Shape {
-      appearance PBRAppearance { baseColor 0.0 1.0 0.6 roughness 1 }
-      geometry DEF BOX_1 Box { size 0.25 0.25 0.25 }
-    }
-  ]
-  boundingObject USE BOX_1
+One {
+  translation -1 0 0
+  name "one"
 }
-
-Solid {
-  translation 0.42 0.15 0.115
-  name "obstacle_2"
-  children [
-    Shape {
-      appearance PBRAppearance { baseColor 0.0 1.0 0.6 roughness 1 }
-      geometry DEF BOX_2 Box { size 0.23 0.23 0.23 }
-    }
-  ]
-  boundingObject USE BOX_2
-}
-
-Solid {
-  translation -0.28 -0.38 0.12
-  name "obstacle_3"
-  children [
-    Shape {
-      appearance PBRAppearance { baseColor 0.0 1.0 0.6 roughness 1 }
-      geometry DEF BOX_3 Box { size 0.24 0.24 0.24 }
-    }
-  ]
-  boundingObject USE BOX_3
+Eight {
+  translation 2 0 0
+  name "eight"
 }

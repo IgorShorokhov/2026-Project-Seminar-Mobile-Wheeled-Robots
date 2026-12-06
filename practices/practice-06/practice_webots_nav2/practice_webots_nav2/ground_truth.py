@@ -5,12 +5,13 @@ from rclpy.time import Time
 from rosgraph_msgs.msg import Clock
 from tf2_ros import TransformBroadcaster
 from tf_transformations import quaternion_from_matrix
-
+from std_msgs.msg import Bool
 
 class GroundTruth:
     def init(self, webots_node, properties):
         self.supervisor = webots_node.robot
         self.robot = self.supervisor.getFromDef('TURTLEBOT')
+        
         if self.robot is None:
             raise RuntimeError('The scene must contain DEF TURTLEBOT')
 
@@ -18,7 +19,10 @@ class GroundTruth:
             rclpy.init(args=None)
         self.node = rclpy.create_node('ground_truth')
         self.clock_publisher = self.node.create_publisher(Clock, '/clock', 10)
+        self.collision_publisher = self.node.create_publisher(Bool, '/collision', 10)
         self.broadcaster = TransformBroadcaster(self.node)
+        sampling_method = int(self.supervisor.getBasicTimeStep())
+        self.robot.enableContactPointsTracking(sampling_method, True)
 
     def step(self):
         rclpy.spin_once(self.node, timeout_sec=0.0)
@@ -28,7 +32,10 @@ class GroundTruth:
         # Webots exports the root Robot frame as base_link in its URDF.
         pose = np.array(self.robot.getPose()).reshape(4, 4)
         quaternion = quaternion_from_matrix(pose)
-
+        has_collission = any(
+            contact.getPoint()[2] >= 0.01 for contact in self.robot.getContactPoints(True)
+        )
+        self.collision_publisher.publish(Bool(data=has_collission))
         transform = TransformStamped()
         transform.header.stamp = stamp
         transform.header.frame_id = 'map'
@@ -43,3 +50,4 @@ class GroundTruth:
         rotation.z = float(quaternion[2])
         rotation.w = float(quaternion[3])
         self.broadcaster.sendTransform(transform)
+        

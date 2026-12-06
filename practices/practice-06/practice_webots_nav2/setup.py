@@ -58,6 +58,9 @@ setup(
     },
     entry_points={
         "console_scripts": [
+            "run_experiment = practice_webots_nav2.run_experiment:main",
+            "run_series = practice_webots_nav2.run_series:main",
+            "plot_results = practice_webots_nav2.plot_results:main",
         ],
     },
 )

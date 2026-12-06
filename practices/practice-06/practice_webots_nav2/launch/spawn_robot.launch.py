@@ -20,7 +20,7 @@ def generate_launch_description():
     bringup_dir = get_package_share_directory('nav2_bringup')
     use_sim_time = LaunchConfiguration('use_sim_time', default=True)
     params = os.path.join(package_dir, 'config', 'nav2_params.yaml')
-    world = os.path.join(package_dir, 'worlds', 'three_boxes.wbt')
+    world = os.path.join(package_dir, 'worlds', 'my_world_0.wbt')
     webots = WebotsLauncher(world=world, mode=LaunchConfiguration('mode'), ros2_supervisor=False)
 
     state_publisher = Node(
@@ -60,14 +60,37 @@ def generate_launch_description():
     ]
     waiting = WaitForControllerConnection(target_driver=robot, nodes_to_start=controllers)
 
-    bringup = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(os.path.join(bringup_dir, 'launch', 'bringup_launch.py')),
+    localization = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(os.path.join(bringup_dir, 'launch', 'localization_launch.py')),
         launch_arguments={
-            'map': os.path.join(package_dir, 'maps', 'three_boxes.yaml'),
+            'map': os.path.join(package_dir, 'maps', 'my_world.yaml'),
             'params_file': params, 'use_sim_time': use_sim_time,
-            'autostart': 'true', 'use_composition': 'False', 'slam': 'False',
+            'autostart': 'true', 'use_composition': 'False',
         }.items(),
     )
+    nav_nodes = [
+        Node(package='nav2_controller', executable='controller_server', output='screen',
+             parameters=[params, {'use_sim_time': use_sim_time}],
+             remappings=[('cmd_vel', '/cmd_vel')]),
+        Node(package='nav2_planner', executable='planner_server', output='screen',
+             parameters=[params, {'use_sim_time': use_sim_time}]),
+        Node(package='nav2_behaviors', executable='behavior_server', output='screen',
+             parameters=[params, {'use_sim_time': use_sim_time}],
+             remappings=[('cmd_vel', '/cmd_vel')]),
+        Node(package='nav2_bt_navigator', executable='bt_navigator', output='screen',
+             parameters=[params, {
+                 'use_sim_time': use_sim_time,
+                 'default_nav_to_pose_bt_xml': os.path.join(
+                     package_dir, 'behavior_trees', 'navigate_to_pose_w_replanning_and_recovery.xml'),
+                 'default_nav_through_poses_bt_xml': os.path.join(
+                     package_dir, 'behavior_trees', 'navigate_through_poses_w_replanning_and_recovery.xml'),
+             }]),
+        Node(package='nav2_lifecycle_manager', executable='lifecycle_manager',
+             name='lifecycle_manager_navigation', output='screen',
+             parameters=[{'use_sim_time': use_sim_time, 'autostart': True,
+                          'node_names': ['controller_server', 'planner_server',
+                                         'behavior_server', 'bt_navigator']}]),
+    ]
     rviz = Node(
         package='rviz2', executable='rviz2', name='rviz2', output='screen',
         arguments=['-d', os.path.join(package_dir, 'rviz', 'config.rviz')],
@@ -79,6 +102,8 @@ def generate_launch_description():
         DeclareLaunchArgument('use_sim_time', default_value='true'),
         DeclareLaunchArgument('use_rviz', default_value='true'),
         webots, state_publisher, footprint, supervisor, robot, waiting,
-        bringup, rviz,
+        RegisterEventHandler(OnProcessExit(
+            target_action=controllers[0], on_exit=[localization, *nav_nodes])),
+        rviz,
         RegisterEventHandler(OnProcessExit(target_action=webots, on_exit=[EmitEvent(event=Shutdown())])),
     ])
