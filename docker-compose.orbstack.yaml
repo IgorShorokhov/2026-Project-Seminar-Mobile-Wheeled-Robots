@@ -3,7 +3,7 @@ services:
     network_mode: !reset null
     ipc: !reset null
     ports:
-      - "8765:8765"
+      - "38765:38765"
     environment:
       WEBOTS_SHARED_FOLDER: ${HOME}/webots-shared:/tmp/webots-shared
     volumes: !override

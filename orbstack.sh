@@ -7,7 +7,7 @@ case "$1" in
   build) $C build ;;
   up) $C up -d ;;
   shell) $C exec -it ros2-base zsh ;;
-  foxglove) $C exec -it ros2-base zsh -ic 'ros2 launch foxglove_bridge foxglove_bridge_launch.xml port:=8765' ;;
+  foxglove) $C exec -it ros2-base zsh -ic 'ros2 launch foxglove_bridge foxglove_bridge_launch.xml port:=38765' ;;
   down) $C down ;;
   *) echo "usage: $0 build|up|shell|foxglove|down"; exit 1 ;;
 esac
