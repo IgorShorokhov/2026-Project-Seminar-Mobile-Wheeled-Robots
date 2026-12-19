@@ -1,0 +1,10 @@
+[INFO] [1796549035.185412531] [run_experiment]: Waiting for /clock, TF (AMCL and GT), and Nav2 server...
+[INFO] [1796549039.975898776] [run_experiment]: Sending route with 6 waypoints...
+[INFO] [1796549060.235213167] [run_experiment]: Reached waypoint 1/6 at t=19.97s
+[INFO] [1796549078.333707585] [run_experiment]: Reached waypoint 2/6 at t=37.82s
+[INFO] [1796549089.524560092] [run_experiment]: Reached waypoint 3/6 at t=48.86s
+[INFO] [1796549113.845554665] [run_experiment]: Reached waypoint 4/6 at t=72.83s
+[INFO] [1796549132.110291047] [run_experiment]: Reached waypoint 5/6 at t=90.82s
+[INFO] [1796549154.124603609] [run_experiment]: Reached waypoint 6/6 at t=112.51s
+[INFO] [1796549170.311917409] [run_experiment]: Saved results to /home/rogistr/practices_ws/src/practice-06/results/run_4.json
+[INFO] [1796549170.312684451] [run_experiment]: Done: status=4, time=128.42s, collision=False, success=True
