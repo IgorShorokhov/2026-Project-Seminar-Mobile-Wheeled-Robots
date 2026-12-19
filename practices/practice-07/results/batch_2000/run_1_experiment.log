@@ -1,0 +1,24 @@
+[INFO] [1797629881.906544793] [run_experiment]: Waiting for /clock, TF (AMCL and GT), and Nav2 server...
+[INFO] [1797629884.537726590] [run_experiment]: Sending route with 20 waypoints...
+[INFO] [1797629897.977874130] [run_experiment]: Reached waypoint 1/20 at t=13.25s
+[INFO] [1797629901.115243123] [run_experiment]: Reached waypoint 2/20 at t=16.35s
+[INFO] [1797629904.252345163] [run_experiment]: Reached waypoint 3/20 at t=19.46s
+[INFO] [1797629907.245067774] [run_experiment]: Reached waypoint 4/20 at t=22.40s
+[INFO] [1797629916.124086127] [run_experiment]: Reached waypoint 5/20 at t=31.17s
+[INFO] [1797629948.981363427] [run_experiment]: Reached waypoint 6/20 at t=63.58s
+[INFO] [1797629955.979597300] [run_experiment]: Reached waypoint 7/20 at t=70.46s
+[INFO] [1797629961.718783452] [run_experiment]: Reached waypoint 8/20 at t=76.13s
+[INFO] [1797629967.593644723] [run_experiment]: Reached waypoint 9/20 at t=81.92s
+[INFO] [1797629987.184191827] [run_experiment]: Reached waypoint 10/20 at t=101.25s
+[INFO] [1797629993.116575402] [run_experiment]: Reached waypoint 11/20 at t=107.10s
+[INFO] [1797629998.108270670] [run_experiment]: Reached waypoint 12/20 at t=112.03s
+[INFO] [1797630005.265909810] [run_experiment]: Reached waypoint 13/20 at t=119.10s
+[INFO] [1797630028.804889376] [run_experiment]: Reached waypoint 14/20 at t=142.30s
+[INFO] [1797630037.662127496] [run_experiment]: Reached waypoint 15/20 at t=151.04s
+[INFO] [1797630040.962514220] [run_experiment]: Reached waypoint 16/20 at t=154.30s
+[INFO] [1797630044.270498551] [run_experiment]: Reached waypoint 17/20 at t=157.57s
+[INFO] [1797630047.757918662] [run_experiment]: Reached waypoint 18/20 at t=160.99s
+[INFO] [1797630058.882807097] [run_experiment]: Reached waypoint 19/20 at t=171.94s
+[INFO] [1797630067.086677932] [run_experiment]: Reached waypoint 20/20 at t=180.03s
+[INFO] [1797630084.428962029] [run_experiment]: Saved results to /home/rogistr/practices_ws/src/practice-07/results/batch_2000/run_1.json
+[INFO] [1797630084.429488238] [run_experiment]: Done: status=4, time=197.12s, collision=False, success=True

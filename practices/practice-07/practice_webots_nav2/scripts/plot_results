@@ -1,0 +1,5 @@
+#!/usr/bin/env python3
+from practice_webots_nav2.plot_results import main
+
+if __name__ == "__main__":
+    main()
